@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Backend API</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1rem;
+    }
+    .container { max-width: 900px; width: 100%; }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #f0f6fc;
+      margin-bottom: 0.25rem;
+    }
+    .subtitle { color: #8b949e; margin-bottom: 2rem; font-size: 0.95rem; }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #7ee787;
+      margin-bottom: 2rem;
+    }
+    .status-badge .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #3fb950;
+      box-shadow: 0 0 8px rgba(63,185,80,0.5);
+    }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #f0f6fc;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #21262d;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    th, td { text-align: left; padding: 0.75rem 1rem; }
+    th {
+      background: #1c2128;
+      color: #8b949e;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+    tr:not(:last-child) td { border-bottom: 1px solid #21262d; }
+    td:first-child {
+      font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+      font-weight: 600;
+      color: #d2a8ff;
+    }
+    td:nth-child(2) {
+      font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+      color: #79c0ff;
+    }
+    .method-get { color: #58a6ff !important; }
+    .method-post { color: #3fb950 !important; }
+    .server-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .info-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .info-card .label { font-size: 0.75rem; color: #8b949e; text-transform: uppercase; letter-spacing: 0.04em; }
+    .info-card .value { font-size: 1.1rem; font-weight: 600; color: #f0f6fc; margin-top: 0.25rem; }
+    .footer { margin-top: 3rem; font-size: 0.8rem; color: #484f58; text-align: center; }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Portfolio Backend API</h1>
+    <p class="subtitle">REST API serving portfolio data</p>
+
+    <div class="status-badge">
+      <span class="dot"></span>
+      Online
+    </div>
+
+    <section>
+      <h2>Endpoints</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Endpoint</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="method-get">GET</span></td>
+            <td>/</td>
+            <td>Landing page (this page)</td>
+          </tr>
+          <tr>
+            <td><span class="method-get">GET</span></td>
+            <td>/api/health</td>
+            <td>Health check returning status, uptime, timestamp</td>
+          </tr>
+          <tr>
+            <td><span class="method-get">GET</span></td>
+            <td>/api/about</td>
+            <td>Returns name, bio, skills, education</td>
+          </tr>
+          <tr>
+            <td><span class="method-get">GET</span></td>
+            <td>/api/projects</td>
+            <td>Returns array of portfolio projects</td>
+          </tr>
+          <tr>
+            <td><span class="method-post">POST</span></td>
+            <td>/api/contact</td>
+            <td>Submit contact form (name, email, message)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Server Info</h2>
+      <div class="server-info">
+        <div class="info-card">
+          <div class="label">Uptime</div>
+          <div class="value" id="uptime">--</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Node.js Version</div>
+          <div class="value" id="node-version">--</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Environment</div>
+          <div class="value" id="environment">--</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Server Time</div>
+          <div class="value" id="server-time">--</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Built with Express.js &middot; <a href="https://github.com/username/portfolio-backend" target="_blank">GitHub</a>
+    </div>
+  </div>
+
+  <script>
+    async function loadServerInfo() {
+      try {
+        const res = await fetch('/api/health');
+        const data = await res.json();
+        document.getElementById('uptime').textContent = formatUptime(data.uptime);
+        document.getElementById('server-time').textContent = new Date(data.timestamp).toLocaleString();
+      } catch { document.getElementById('uptime').textContent = 'N/A'; }
+      document.getElementById('node-version').textContent = '__NODE_VERSION__';
+      document.getElementById('environment').textContent = '__ENVIRONMENT__';
+    }
+    function formatUptime(s) {
+      const d = Math.floor(s / 86400);
+      const h = Math.floor((s % 86400) / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const parts = [];
+      if (d) parts.push(d + 'd');
+      if (h) parts.push(h + 'h');
+      if (m) parts.push(m + 'm');
+      parts.push(sec + 's');
+      return parts.join(' ');
+    }
+    loadServerInfo();
+  </script>
+</body>
+</html>
